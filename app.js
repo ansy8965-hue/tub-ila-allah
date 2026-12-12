@@ -82,7 +82,7 @@ function updateCountdown(){if(!prayerData)return;const next=upcomingPrayer();if(
 function speak(text){if(!('speechSynthesis'in window)){notify('النطق العربي غير متوفر على هذا الجهاز');return;}try{speechSynthesis.cancel();const utter=new SpeechSynthesisUtterance(text);utter.lang='ar-SA';utter.rate=.87;utter.volume=.95;const voices=speechSynthesis.getVoices();utter.voice=voices.find(v=>v.lang?.toLowerCase().startsWith('ar'))||null;speechSynthesis.speak(utter);}catch{notify('تعذّر تشغيل النطق العربي');}}
 function foregroundNotification(title,body,voiceText){notify(`${title} — ${body}`);if(state.reminder&&'Notification'in window&&Notification.permission==='granted'){try{new Notification(title,{body,icon:'assets/icon-192.png',tag:`tub-${dayKey()}-${title}`});}catch{}}if(state.voice&&voiceText)speak(voiceText);if(title.startsWith('دخل وقت صلاة')&&state.adhanOn&&document.visibilityState==='visible'){const player=document.getElementById('adhanAudio');if(player){player.currentTime=0;player.play().catch(()=>notify('اضغط تشغيل الأذان من الإعدادات لتفعيل تشغيل الصوت.'));}}}
 function checkReminders(){
-  if(!state.reminder && !state.voice)return;
+  if(!state.reminder && !state.voice && !state.adhanOn)return;
   const now=new Date(),today=dayKey();
   if(prayerData?.iso===today){
     for(const p of prayerKeys){

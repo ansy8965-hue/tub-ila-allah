@@ -7,7 +7,8 @@
   if (!state.v7 || typeof state.v7 !== 'object') state.v7 = {};
   const opts = state.v7;
   opts.period = opts.period === 'evening' ? 'evening' : 'morning';
-  opts.halfHour = !!opts.halfHour;
+  opts.interval = [0,30,45].includes(Number(opts.interval)) ? Number(opts.interval) : (opts.halfHour ? 30 : 0);
+  opts.quietHours = opts.quietHours !== false;
   opts.readAloud = !!opts.readAloud;
   let allShown = false;
   const adhkarTarget = by('view-adhkar')?.querySelector('.adhkar-panel');
@@ -69,14 +70,32 @@
     const panel = document.createElement('section');
     panel.className = 'panel v7-reminders';
     panel.innerHTML = '<div class="v7-header"><div><small>تذكيرك الخاص</small><h2>لحظة ذكر كل نصف ساعة</h2><p>تذكير هادئ يمكنك التحكم به.</p></div><span aria-hidden="true">۞</span></div>' +
-      '<label class="v7-toggle"><span><strong>ذكرني كل ٣٠ دقيقة</strong><small>عند :٠٠ و :٣٠</small></span><input id="v7HalfHour" type="checkbox"></label>' +
+      '<label class="v7-toggle"><span><strong>تذكيرات ذكر الله</strong><small>اختر كل ٣٠ أو ٤٥ دقيقة، أو أوقفها</small></span><select id="v7Interval" aria-label="الفاصل بين تذكيرات الذكر"><option value="0">إيقاف</option><option value="30">كل ٣٠ دقيقة</option><option value="45">كل ٤٥ دقيقة</option></select></label><label class="v7-toggle"><span><strong>ساعات الهدوء</strong><small>لا ترسل تذكيرات من ١١ مساءً إلى ٦ صباحًا</small></span><input id="v7QuietHours" type="checkbox"></label>' +
       '<label class="v7-toggle"><span><strong>التذكير بصوت عربي</strong><small>أثناء فتح التطبيق فقط</small></span><input id="v7ReadAloud" type="checkbox"></label>' +
-      '<p class="v7-hint">الإشعارات عندما يكون التطبيق مغلقًا تحتاج إلى تفعيل صلاحية الإشعارات في نسخة الجوال. الصوت المنطوق بالخلفية غير مضمون.</p><button class="small-button accent" type="button" id="v7VoiceTest">جرّب الصوت</button>';
+      '<p class="v7-hint">التذكيرات الصوتية تُقرأ عند فتح التطبيق فقط؛ إشعارات الخلفية تعتمد على صلاحية النظام وأوقات الجدولة، ولا يُضمن فيها النطق الصوتي. اضغط إعادة تفعيل تنبيهات الجهاز بعد تعديل المدة.</p><button class="small-button accent" type="button" id="v7VoiceTest">جرّب الصوت</button>';
     const marker = settings.querySelector('.v5-permissions');
     if (marker) marker.before(panel); else settings.prepend(panel);
-    by('v7HalfHour').checked = opts.halfHour;
+    by('v7Interval').value = String(opts.interval);
+    by('v7QuietHours').checked = opts.quietHours;
     by('v7ReadAloud').checked = opts.readAloud;
-    by('v7HalfHour').addEventListener('change', e => { opts.halfHour = e.target.checked; save(); notify(opts.halfHour ? 'تم التفعيل؛ فعّل تنبيهات الجهاز من الإعدادات إذا رغبت بإشعارات الخلفية' : 'تم إيقاف تذكير النصف ساعة'); });
+    async function onScheduleChange(){
+      save();
+      const plugin = window.Capacitor?.Plugins?.LocalNotifications;
+      if(plugin && !opts.interval){
+        try{
+          const pending=await plugin.getPending();
+          const old=(pending.notifications||[]).filter(n=>Number(n.id)>=26000000 && Number(n.id)<=30000000 && Number(n.id)%100>=80).map(n=>({id:n.id}));
+          if(old.length)await plugin.cancel({notifications:old});
+          notify('تم إيقاف تذكيرات الذكر المجدولة');
+        }catch{ notify('راجع الإشعارات المجدولة من إعدادات الهاتف'); }
+      }else if(plugin){
+        notify('تم حفظ الإعداد. اضغط «تفعيل تنبيهات الجهاز» لإعادة الجدولة');
+      }else{
+        notify('تم حفظ الإعداد. التذكير الصوتي يعمل أثناء فتح التطبيق');
+      }
+    }
+    by('v7Interval').addEventListener('change', e => { opts.interval=Number(e.target.value)||0;onScheduleChange(); });
+    by('v7QuietHours').addEventListener('change',e=>{ opts.quietHours=e.target.checked;onScheduleChange(); });
     by('v7ReadAloud').addEventListener('change', e => { opts.readAloud = e.target.checked; save(); });
     by('v7VoiceTest').addEventListener('click', speakDhikr);
   }
@@ -86,10 +105,12 @@
   }
   let last = '';
   function maybeRemind() {
-    if (!opts.halfHour || document.visibilityState !== 'visible') return;
+    if (![30,45].includes(opts.interval) || document.visibilityState !== 'visible') return;
     const p = new Intl.DateTimeFormat('en-GB', {timeZone:'Asia/Riyadh',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(new Date());
     const time = Object.fromEntries(p.map(x => [x.type, x.value]));
-    if (time.minute !== '00' && time.minute !== '30') return;
+    const minuteOfDay=Number(time.hour)*60+Number(time.minute);
+    if (minuteOfDay % opts.interval !== 0) return;
+    if (opts.quietHours && (Number(time.hour)>=23 || Number(time.hour)<6)) return;
     const key = time.year + time.month + time.day + time.hour + time.minute;
     if (last === key) return;
     last = key;
@@ -195,4 +216,32 @@
       target.closest('.v7-extra').querySelector('.v7-post-actions span').textContent = arabic(post.comments.length) + ' تعليق خاص';
     });
   }
+
+  // Explicit system controls: the app cannot enforce web filtering or remove in-app ads itself.
+  const protectionView=by('view-protection');
+  if(protectionView){
+    const guard=document.createElement('section');
+    guard.className='panel v7-guard';
+    guard.innerHTML='<div class="v7-header"><div><small>الحماية الفعلية</small><h2>تصفية محتوى +١٨</h2><p>حماية إضافية على مستوى الجوال، وليست قائمة روابط جامدة.</p></div><span aria-hidden="true">◈</span></div><div class="v7-guard-status">حالة الحجب داخل تطبيقنا: غير مفعّل. لا نستطيع التحقق من إعدادات الحماية الخارجية.</div><p>يمكن تفعيل تصفية مواقع البالغين من إعدادات النظام أو الرقابة الأبوية، وقد تغطي آلاف النطاقات بقوائم متجددة. لا يمكننا إثبات عدد ثابت مثل ٥٠٠٠ موقع، ولا نعرض أسماء مواقع غير مناسبة.</p><div class="v7-guard-actions"><button class="small-button accent" type="button" id="v7AndroidProtect">إرشادات أندرويد</button><button class="small-button" type="button" id="v7IosProtect">إرشادات آيفون</button></div><div class="v7-ad-note"><strong>إعلانات تيك توك</strong><p>لا نقدر نزيل جميع الإعلانات من داخل تيك توك أو سناب أو إنستغرام. تستطيع تقليل الإعلانات غير المناسبة من إعدادات التطبيق نفسه، أو تقييد مدة استخدامه. لا يتم تعديل التطبيقات الأخرى دون صلاحيات نظامية مناسبة.</p><button class="small-button" id="v7AdGuide" type="button">إعدادات تقليل الإعلانات والمشتتات</button></div>';
+    const intro=protectionView.querySelector('.protection-grid');
+    if(intro)intro.before(guard);else protectionView.appendChild(guard);
+    by('v7AndroidProtect').addEventListener('click',()=>alert('أندرويد: الإعدادات ← الرقابة الأبوية ← حظر المواقع الصريحة، إذا كان الخيار متاحًا. يمكن لولي الأمر ضبط Family Link للحماية الإضافية. تختلف الأسماء حسب الجهاز والإصدار. الحماية ليست ضمانًا مطلقًا عند استخدام VPN أو متصفح غير مدعوم.'));
+    by('v7IosProtect').addEventListener('click',()=>alert('آيفون: الإعدادات ← مدة استخدام الجهاز ← قيود المحتوى والخصوصية ← App Store والوسائط والويب والألعاب ← محتوى الويب ← الحد من مواقع البالغين. يمكن لولي الأمر إدارة القيود برمز مدة استخدام الجهاز.'));
+    by('v7AdGuide').addEventListener('click',()=>alert('تيك توك: افتح إعدادات الخصوصية والإعلانات، وأخفِ الإعلانات المزعجة من داخل تيك توك عند ظهورها. لن يؤدي هذا إلى إخفاء جميع الإعلانات. لتقليل المشتتات استخدم مؤقت التطبيق من الرفاهية الرقمية (أندرويد) أو مدة استخدام الجهاز (آيفون).'));
+  }
+  const settingsView=by('view-settings');
+  if(settingsView){
+    const adhanPanel=document.createElement('section');
+    adhanPanel.className='panel v7-adhan-panel';
+    adhanPanel.innerHTML='<div class="v7-header"><div><small>مواقيت الصلاة</small><h2>صوت أذان موحّد</h2><p>تسجيل أذان واحد لكل الصلوات، مع إمكانية تجربة الصوت والتحكم بمستواه.</p></div><span aria-hidden="true">◉</span></div><label class="v7-toggle"><span><strong>مستوى صوت الأذان</strong><small>يعمل عند فتح التطبيق فقط؛ إشعار الخلفية له صوت النظام</small></span><select id="v7AdhanVolume" aria-label="مستوى صوت الأذان"><option value="0.4">٤٠٪</option><option value="0.7">٧٠٪</option><option value="1">١٠٠٪</option></select></label><button type="button" class="small-button accent" id="v7TestAdhan">استمع إلى الأذان</button><p class="v7-hint">يجب تفعيل «صوت الأذان عند فتح التطبيق» من إعدادات الصلاة. التشغيل الكامل عند قفل الشاشة يحتاج تطويرًا واختبارًا أصليًا للجوال.</p>';
+    settingsView.querySelector('.v7-reminders')?.after(adhanPanel);
+    const player=by('adhanAudio');
+    if(player){
+      const volume=[0.4,0.7,1].includes(Number(opts.adhanVolume))?Number(opts.adhanVolume):0.7;
+      by('v7AdhanVolume').value=String(volume);player.volume=volume;
+      by('v7AdhanVolume').addEventListener('change',e=>{const next=Number(e.target.value);opts.adhanVolume=next;player.volume=next;save();});
+      by('v7TestAdhan').addEventListener('click',()=>by('previewAdhan')?.click());
+    }
+  }
+
 })();

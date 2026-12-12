@@ -46,16 +46,22 @@
         if(at&&at>now)notifications.push({id:idFor(iso,70+i),title:'تذكيرك اليومي',body:String(r.label||'حان موعد عادة طيبة').slice(0,120),schedule:{at,allowWhileIdle:true}});
       }
     }
-    // Opt-in dhikr reminders: schedule at most 20 half-hour slots, behind prayer alerts.
-    // iOS limits pending notifications, so keep the total below 60 and reschedule on app open.
-    if(state.v7?.halfHour){
+    // V7.1: opt-in 30/45-minute reminders, bounded for pending notification limits.
+    const interval=[30,45].includes(Number(state.v7?.interval))?Number(state.v7.interval):(state.v7?.halfHour?30:0);
+    if(interval){
       const slots=Math.max(0,Math.min(20,60-notifications.length));
-      const aligned=Math.ceil((now.getTime()+3*3600000)/1800000)*1800000-3*3600000;
-      for(let i=0;i<slots;i++){
-        const at=new Date(aligned+i*1800000);
+      const offset=3*3600000,tick=interval*60000;
+      const first=Math.ceil((now.getTime()+offset+60000)/tick)*tick-offset;
+      let added=0;
+      for(let i=0;i<70&&added<slots;i++){
+        const at=new Date(first+i*tick);
         if(at.getTime()<=now.getTime()+30000)continue;
-        const localIso=new Date(at.getTime()+3*3600000).toISOString().slice(0,10);
-        notifications.push({id:idFor(localIso,80+i),title:'اذكر الله',body:'سبحان الله وبحمده. تذكير اختياري من تطبيق تُب إلى الله.',schedule:{at,allowWhileIdle:true}});
+        const localTime=new Date(at.getTime()+offset);
+        const hour=localTime.getUTCHours();
+        if(state.v7?.quietHours!==false&&(hour>=23||hour<6))continue;
+        const localIso=localTime.toISOString().slice(0,10);
+        notifications.push({id:idFor(localIso,80+added),title:'اذكر الله',body:'سبحان الله وبحمده. تذكير اختياري من تطبيق تُب إلى الله.',schedule:{at,allowWhileIdle:true}});
+        added++;
       }
     }
     if(!notifications.length)throw Error('تعذّر إنشاء تنبيهات مستقبلية. تأكد من المدينة والمواعيد.');
