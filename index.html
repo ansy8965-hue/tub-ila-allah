@@ -6,7 +6,7 @@
   <meta name="description" content="تُب إلى الله — رفيق يومي للصلاة والقرآن والأذكار والعادات الطيبة.">
   <meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="تُب إلى الله">
-  <link rel="icon" href="assets/icon-192.png" type="image/png"><link rel="apple-touch-icon" href="assets/icon-192.png">
+  <link rel="icon" href="icon.svg" type="image/png"><link rel="apple-touch-icon" href="icon.svg">
   <link rel="manifest" href="manifest.webmanifest"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style data-source="styles.css">
@@ -145,7 +145,7 @@ body{background:radial-gradient(circle at 100% 0%,#eaf1e9 0,#f7f8f3 42%,#f8f9f5 
 <body>
 <div class="app-shell">
   <aside class="sidebar">
-    <div class="brand large-brand"><img src="assets/icon-192.png" alt=""><div><b>تُب إلى الله</b><small>رفيقك إلى الخير</small></div></div>
+    <div class="brand large-brand"><img src="icon.svg" alt=""><div><b>تُب إلى الله</b><small>رفيقك إلى الخير</small></div></div>
     <div class="side-caption">مساحتك الهادئة</div>
     <nav class="side-nav" aria-label="التنقل الرئيسي">
       <button class="nav-item active" data-route="home"><span class="nav-ico" data-icon="home"></span>الرئيسية</button>
@@ -162,7 +162,7 @@ body{background:radial-gradient(circle at 100% 0%,#eaf1e9 0,#f7f8f3 42%,#f8f9f5 
   </aside>
   <div class="main-column">
     <header class="topbar">
-      <div class="brand mobile-brand"><img src="assets/icon-192.png" alt=""><span>تُب إلى الله</span></div>
+      <div class="brand mobile-brand"><img src="icon.svg" alt=""><span>تُب إلى الله</span></div>
       <div class="crumb"><span id="topGreeting">السلام عليكم ورحمة الله</span><small id="currentDate"></small></div>
       <div class="top-right"><button id="profileQuick" data-go="profile" class="profile-quick" title="الملف الشخصي" aria-label="الملف الشخصي"><span id="topAvatar" class="avatar-mini">ت</span></button><span class="live-date" id="liveClock">--:--</span><button class="icon-btn" id="notificationButton" title="إعدادات التنبيهات" aria-label="إعدادات التنبيهات"><span data-icon="bell"></span></button></div>
     </header>
@@ -250,7 +250,7 @@ body{background:radial-gradient(circle at 100% 0%,#eaf1e9 0,#f7f8f3 42%,#f8f9f5 
   </div>
 </div>
 <nav class="bottom-nav" aria-label="التنقل على الجوال"><button class="nav-item active" data-route="home"><span data-icon="home"></span><small>الرئيسية</small></button><button class="nav-item" data-route="quran"><span data-icon="book"></span><small>المصحف</small></button><button class="nav-item" data-route="adhkar"><span data-icon="spark"></span><small>الأذكار</small></button><button class="nav-item" data-route="study"><span data-icon="check"></span><small>أذاكر</small></button><button class="nav-item" data-route="community"><span data-icon="heart"></span><small>المجتمع</small></button><button class="nav-item" data-route="settings"><span data-icon="settings"></span><small>الإعدادات</small></button></nav>
-<div id="onboarding" class="onboarding" hidden role="dialog" aria-modal="true" aria-label="أهلاً بك في تُب إلى الله"><form id="onboardForm" class="onboarding-card"><img src="assets/icon-192.png" width="65" height="65" alt="تُب إلى الله"><span class="mini-label">أهلًا بك في مساحتك الهادئة</span><h2>بداية خير، على طريقتك</h2><p>اختر اسم عرض لك. لا نحتاج بريدًا إلكترونيًا ولا موقعك الدقيق، ولا نطلب أذونات بدون سبب.</p><label class="field">اسمك داخل التطبيق<input id="onboardName" maxlength="32" placeholder="مثال: محب الخير" required></label><label class="field">المدينة<select id="onboardCity"><option value="Jeddah">جدة</option><option value="Makkah">مكة المكرمة</option><option value="Riyadh">الرياض</option><option value="Abha">أبها</option><option value="Madinah">المدينة المنورة</option></select></label><button class="primary-btn" type="submit">ابدأ رحلتي</button><button class="small-button" type="button" id="skipOnboard">تخطي الآن</button><small>يمكنك إضافة صورة وخلفية وبايو من ملفك الشخصي لاحقًا.</small></form></div>
+<div id="onboarding" class="onboarding" hidden role="dialog" aria-modal="true" aria-label="أهلاً بك في تُب إلى الله"><form id="onboardForm" class="onboarding-card"><img src="icon.svg" width="65" height="65" alt="تُب إلى الله"><span class="mini-label">أهلًا بك في مساحتك الهادئة</span><h2>بداية خير، على طريقتك</h2><p>اختر اسم عرض لك. لا نحتاج بريدًا إلكترونيًا ولا موقعك الدقيق، ولا نطلب أذونات بدون سبب.</p><label class="field">اسمك داخل التطبيق<input id="onboardName" maxlength="32" placeholder="مثال: محب الخير" required></label><label class="field">المدينة<select id="onboardCity"><option value="Jeddah">جدة</option><option value="Makkah">مكة المكرمة</option><option value="Riyadh">الرياض</option><option value="Abha">أبها</option><option value="Madinah">المدينة المنورة</option></select></label><button class="primary-btn" type="submit">ابدأ رحلتي</button><button class="small-button" type="button" id="skipOnboard">تخطي الآن</button><small>يمكنك إضافة صورة وخلفية وبايو من ملفك الشخصي لاحقًا.</small></form></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <audio id="recitationAudio" preload="none"></audio><audio id="adhanAudio" preload="none" src="https://upload.wikimedia.org/wikipedia/commons/b/b0/Beautiful_adhan.ogg"></audio><div id="audioDock" class="audio-dock" hidden><span class="audio-label"><span data-icon="volume"></span><span id="audioStatus">تلاوة القرآن</span></span><button id="stopAudio" class="small-button">إيقاف <span data-icon="pause"></span></button></div>
 
@@ -337,7 +337,7 @@ function upcomingPrayer(){if(!prayerData)return null;const now=new Date();for(co
 function showPrayerTimes(){if(!prayerData){$('prayerSlots').innerHTML='<p class="muted">يتم جلب أوقات الصلاة...</p>';return;}const next=upcomingPrayer();$('prayerSlots').innerHTML=prayerKeys.map(k=>`<div class="prayer-slot ${next?.key===k?'current':''}"><strong>${prayerNames[k]}</strong><span>${prayerTimeText(prayerData.timings[k])||'--:--'}</span></div>`).join('');updateCountdown();loadTomorrowPrayer().then(updateCountdown);}
 function updateCountdown(){if(!prayerData)return;const next=upcomingPrayer();if(!next){$('nextPrayerName').textContent='بانتظار موعد الفجر';$('nextPrayerCountdown').textContent='--:--:--';return;}const rem=Math.max(0,next.date-new Date());const h=Math.floor(rem/3600000),m=Math.floor(rem%3600000/60000),s=Math.floor(rem%60000/1000);$('nextPrayerName').textContent=`صلاة ${next.label}`;$('nextPrayerCountdown').textContent=[h,m,s].map(n=>String(n).padStart(2,'0')).join(':');$('nextPrayerNote').textContent=`توقيت ${cityNames[state.city]||'المدينة المحددة'} · أم القرى`;}
 function speak(text){if(!('speechSynthesis'in window)){notify('النطق العربي غير متوفر على هذا الجهاز');return;}try{speechSynthesis.cancel();const utter=new SpeechSynthesisUtterance(text);utter.lang='ar-SA';utter.rate=.87;utter.volume=.95;const voices=speechSynthesis.getVoices();utter.voice=voices.find(v=>v.lang?.toLowerCase().startsWith('ar'))||null;speechSynthesis.speak(utter);}catch{notify('تعذّر تشغيل النطق العربي');}}
-function foregroundNotification(title,body,voiceText){notify(`${title} — ${body}`);if(state.reminder&&'Notification'in window&&Notification.permission==='granted'){try{new Notification(title,{body,icon:'assets/icon-192.png',tag:`tub-${dayKey()}-${title}`});}catch{}}if(state.voice&&voiceText)speak(voiceText);if(title.startsWith('دخل وقت صلاة')&&state.adhanOn&&document.visibilityState==='visible'){const player=document.getElementById('adhanAudio');if(player){player.currentTime=0;player.play().catch(()=>notify('اضغط تشغيل الأذان من الإعدادات لتفعيل تشغيل الصوت.'));}}}
+function foregroundNotification(title,body,voiceText){notify(`${title} — ${body}`);if(state.reminder&&'Notification'in window&&Notification.permission==='granted'){try{new Notification(title,{body,icon:'icon.svg',tag:`tub-${dayKey()}-${title}`});}catch{}}if(state.voice&&voiceText)speak(voiceText);if(title.startsWith('دخل وقت صلاة')&&state.adhanOn&&document.visibilityState==='visible'){const player=document.getElementById('adhanAudio');if(player){player.currentTime=0;player.play().catch(()=>notify('اضغط تشغيل الأذان من الإعدادات لتفعيل تشغيل الصوت.'));}}}
 function checkReminders(){
   if(!state.reminder && !state.voice)return;
   const now=new Date(),today=dayKey();
