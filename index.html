@@ -313,6 +313,7 @@ main{max-width:1350px;padding:31px clamp(24px,3.8vw,64px) 85px}
 </style>
   <title>تُب إلى الله | رحلتك نحو الخير</title>
   <link rel="stylesheet" href="v7.css">
+  <link rel="stylesheet" href="v8.css">
 </head>
 <body>
 <div class="app-shell">
@@ -572,9 +573,9 @@ $('pageNext').addEventListener('click',()=>loadPage(state.page+1));$('pagePrev')
 $('surahSelect').addEventListener('change',async e=>{const surah=Number(e.target.value);state.surah=surah;const meta=surahMeta.find(x=>x.number===surah);if(meta?.number){try{const rsp=await fetch(`${base}/surah/${surah}`);const json=await rsp.json();if(json.data?.ayahs?.[0]?.page){loadPage(json.data.ayahs[0].page);return;}}catch{}}notify('تعذّر الانتقال للسورة حاليًا');});
 $('bookmarkPage').addEventListener('click',()=>{save();document.dispatchEvent(new Event('tub-progress'));notify(`حُفظ موضعك عند الصفحة ${numAr(state.page)}`);});
 function listenAyahNums(nums,label){if(!nums.length){notify('افتح صفحة القرآن أولًا');return;}audioQueue=nums;audioIndex=0;$('audioStatus').textContent=label||'التلاوة بصوت الشيخ مشاري العفاسي';$('audioDock').hidden=false;playFromQueue();}
-async function playFromQueue(){const n=audioQueue[audioIndex];if(!n){$('audioDock').hidden=true;return;}audio.src=`https://cdn.islamic.network/quran/audio/128/ar.alafasy/${n}.mp3`;try{await audio.play();}catch{notify('تعذّر تشغيل التلاوة. تأكد من اتصال الإنترنت أو إعدادات الصوت.');}}
+async function playFromQueue(){const n=audioQueue[audioIndex];if(!n){$('audioDock').hidden=true;return;}const selected=window.tubReciterConfig||{edition:'ar.alafasy',bitrate:128};audio.src=`https://cdn.islamic.network/quran/audio/${selected.bitrate}/${selected.edition}/${n}.mp3`;try{await audio.play();}catch{notify('تعذّر تشغيل التلاوة. تأكد من اتصال الإنترنت أو إعدادات الصوت.');}}
 audio.addEventListener('ended',()=>{audioIndex++;if(audioIndex<audioQueue.length)playFromQueue();else{$('audioDock').hidden=true;audioQueue=[];}});
-$('listenPage').addEventListener('click',()=>listenAyahNums(currentAyahs.map(a=>a.number),'تلاوة الصفحة بصوت مشاري العفاسي'));
+$('listenPage').addEventListener('click',()=>listenAyahNums(currentAyahs.map(a=>a.number),'تلاوة الصفحة بصوت القارئ المختار'));
 $('ayahs').addEventListener('click',e=>{const b=e.target.closest('[data-play-ayah]');if(b)listenAyahNums([Number(b.dataset.playAyah)],'الاستماع إلى الآية');});
 $('stopAudio').addEventListener('click',()=>{audio.pause();audio.removeAttribute('src');audioQueue=[];$('audioDock').hidden=true;});
 let adhkarData=fallbackAdhkar,adhkarLoaded=false,chosenCategory='الكل',adhkarLimit=10;
@@ -824,6 +825,13 @@ $('importData').addEventListener('change',async e=>{
         const p=prayers[i],hm=parseTime(api.timings[p]),at=dateAtRiyadh(iso,hm);
         if(!at||at.getTime()<=now.getTime()+120000)continue;
         notifications.push({id:idFor(iso,i*10+1),title:`حان وقت صلاة ${names[p]}`,body:'حان وقت الصلاة حسب تقويم مدينتك. تقبّل الله منك.',schedule:{at,allowWhileIdle:true},});
+        // Exact iqama notification only when the user supplied a mosque interval.
+        const providedOffset=Number(state.iqama?.[p]);
+        if(day<3&&state.v8?.iqamaVoice&&providedOffset>=1&&providedOffset<=90){
+          const exactIqama=new Date(at.getTime()+providedOffset*60000);
+          if(exactIqama.getTime()>now.getTime()+30000)
+            notifications.push({id:idFor(iso,i*10+3),title:`وقت إقامة صلاة ${names[p]}`,body:'وصل وقت الإقامة بحسب المدة التي حددتها بنفسك. هذا إشعار من النظام، وليس صوت إقامة مسجل.',schedule:{at:exactIqama,allowWhileIdle:true}});
+        }
         // Optional 5-minute iqama reminder only for the next three days, not an invented mosque time.
         const offset=Number(state.iqama?.[p]);
         if(day<3&&offset>=5&&offset<=90&&state.minuteCountdown){
@@ -1129,5 +1137,6 @@ $('importData').addEventListener('change',async e=>{
 
 </script>
   <script src="v7.js"></script>
+  <script src="v8.js"></script>
 </body>
 </html>

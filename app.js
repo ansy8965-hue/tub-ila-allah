@@ -144,9 +144,9 @@ $('pageNext').addEventListener('click',()=>loadPage(state.page+1));$('pagePrev')
 $('surahSelect').addEventListener('change',async e=>{const surah=Number(e.target.value);state.surah=surah;const meta=surahMeta.find(x=>x.number===surah);if(meta?.number){try{const rsp=await fetch(`${base}/surah/${surah}`);const json=await rsp.json();if(json.data?.ayahs?.[0]?.page){loadPage(json.data.ayahs[0].page);return;}}catch{}}notify('تعذّر الانتقال للسورة حاليًا');});
 $('bookmarkPage').addEventListener('click',()=>{save();document.dispatchEvent(new Event('tub-progress'));notify(`حُفظ موضعك عند الصفحة ${numAr(state.page)}`);});
 function listenAyahNums(nums,label){if(!nums.length){notify('افتح صفحة القرآن أولًا');return;}audioQueue=nums;audioIndex=0;$('audioStatus').textContent=label||'التلاوة بصوت الشيخ مشاري العفاسي';$('audioDock').hidden=false;playFromQueue();}
-async function playFromQueue(){const n=audioQueue[audioIndex];if(!n){$('audioDock').hidden=true;return;}audio.src=`https://cdn.islamic.network/quran/audio/128/ar.alafasy/${n}.mp3`;try{await audio.play();}catch{notify('تعذّر تشغيل التلاوة. تأكد من اتصال الإنترنت أو إعدادات الصوت.');}}
+async function playFromQueue(){const n=audioQueue[audioIndex];if(!n){$('audioDock').hidden=true;return;}const selected=window.tubReciterConfig||{edition:'ar.alafasy',bitrate:128};audio.src=`https://cdn.islamic.network/quran/audio/${selected.bitrate}/${selected.edition}/${n}.mp3`;try{await audio.play();}catch{notify('تعذّر تشغيل التلاوة. تأكد من اتصال الإنترنت أو إعدادات الصوت.');}}
 audio.addEventListener('ended',()=>{audioIndex++;if(audioIndex<audioQueue.length)playFromQueue();else{$('audioDock').hidden=true;audioQueue=[];}});
-$('listenPage').addEventListener('click',()=>listenAyahNums(currentAyahs.map(a=>a.number),'تلاوة الصفحة بصوت مشاري العفاسي'));
+$('listenPage').addEventListener('click',()=>listenAyahNums(currentAyahs.map(a=>a.number),'تلاوة الصفحة بصوت القارئ المختار'));
 $('ayahs').addEventListener('click',e=>{const b=e.target.closest('[data-play-ayah]');if(b)listenAyahNums([Number(b.dataset.playAyah)],'الاستماع إلى الآية');});
 $('stopAudio').addEventListener('click',()=>{audio.pause();audio.removeAttribute('src');audioQueue=[];$('audioDock').hidden=true;});
 let adhkarData=fallbackAdhkar,adhkarLoaded=false,chosenCategory='الكل',adhkarLimit=10;

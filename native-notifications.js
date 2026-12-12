@@ -34,6 +34,13 @@
         const p=prayers[i],hm=parseTime(api.timings[p]),at=dateAtRiyadh(iso,hm);
         if(!at||at.getTime()<=now.getTime()+120000)continue;
         notifications.push({id:idFor(iso,i*10+1),title:`حان وقت صلاة ${names[p]}`,body:'حان وقت الصلاة حسب تقويم مدينتك. تقبّل الله منك.',schedule:{at,allowWhileIdle:true},});
+        // Exact iqama notification only when the user supplied a mosque interval.
+        const providedOffset=Number(state.iqama?.[p]);
+        if(day<3&&state.v8?.iqamaVoice&&providedOffset>=1&&providedOffset<=90){
+          const exactIqama=new Date(at.getTime()+providedOffset*60000);
+          if(exactIqama.getTime()>now.getTime()+30000)
+            notifications.push({id:idFor(iso,i*10+3),title:`وقت إقامة صلاة ${names[p]}`,body:'وصل وقت الإقامة بحسب المدة التي حددتها بنفسك. هذا إشعار من النظام، وليس صوت إقامة مسجل.',schedule:{at:exactIqama,allowWhileIdle:true}});
+        }
         // Optional 5-minute iqama reminder only for the next three days, not an invented mosque time.
         const offset=Number(state.iqama?.[p]);
         if(day<3&&offset>=5&&offset<=90&&state.minuteCountdown){
