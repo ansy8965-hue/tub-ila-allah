@@ -131,7 +131,7 @@
       const image = pendingPhoto;
       if (image) setTimeout(() => {
         const posts = state.communityPosts || [];
-        if (posts.length && !posts[0].image) { posts[0].image = image; save(); decorate(); }
+        if (posts.length && !posts[0].image) { posts[0].image = image; save(); const firstCard = feed.querySelector('.v5-post .v7-extra'); if (firstCard) firstCard.remove(); decorate(); }
       }, 0);
       pendingPhoto = ''; fileInput.value = ''; by('v7PhotoLabel').textContent = 'اختياري · تبقى محليًا'; by('v7PhotoClear').hidden = true;
     });
