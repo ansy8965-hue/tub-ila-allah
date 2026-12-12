@@ -1,6 +1,6 @@
 {
   "name": "tub-ila-allah",
-  "version": "5.0.0",
+  "version": "7.0.0",
   "private": true,
   "scripts": {
     "build:web": "node scripts/prepare-web.mjs",
