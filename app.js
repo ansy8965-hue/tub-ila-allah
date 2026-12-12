@@ -2,7 +2,7 @@
 'use strict';
 const $ = id => document.getElementById(id);
 const base = 'https://api.alquran.cloud/v1';
-const cityNames = {Makkah:'مكة المكرمة',Jeddah:'جدة',Riyadh:'الرياض',Madinah:'المدينة المنورة',Abha:'أبها',Dammam:'الدمام',Taif:'الطائف',Tabuk:'تبوك'};
+const cityNames = {Makkah:'مكة المكرمة',Jeddah:'جدة',Riyadh:'الرياض',Madinah:'المدينة المنورة',Abha:'أبها',Dammam:'الدمام',Taif:'الطائف',Tabuk:'تبوك', 'Al Kharj':'الخرج','Wadi Al Dawasir':'وادي الدواسر','Rabigh':'رابغ','Al Qunfudhah':'القنفذة','Yanbu':'ينبع','Al Ula':'العلا','Buraidah':'بريدة','Unaizah':'عنيزة','Al Khobar':'الخبر','Jubail':'الجبيل','Al Hofuf':'الهفوف','Khamis Mushait':'خميس مشيط','Bisha':'بيشة','Al Wajh':'الوجه','Duba':'ضباء','Umluj':'أملج','Hail':'حائل','Arar':'عرعر','Rafha':'رفحاء','Jizan':'جازان','Sabya':'صبيا','Najran':'نجران','Sharurah':'شرورة','Al Bahah':'الباحة','Baljurashi':'بلجرشي','Sakaka':'سكاكا','Al Qurayyat':'القريات'};
 const prayerNames = {Fajr:'الفجر',Dhuhr:'الظهر',Asr:'العصر',Maghrib:'المغرب',Isha:'العشاء'};
 const prayerKeys = ['Fajr','Dhuhr','Asr','Maghrib','Isha'];
 const defaultTasks = [
