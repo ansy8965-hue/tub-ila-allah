@@ -46,6 +46,18 @@
         if(at&&at>now)notifications.push({id:idFor(iso,70+i),title:'تذكيرك اليومي',body:String(r.label||'حان موعد عادة طيبة').slice(0,120),schedule:{at,allowWhileIdle:true}});
       }
     }
+    // Opt-in dhikr reminders: schedule at most 20 half-hour slots, behind prayer alerts.
+    // iOS limits pending notifications, so keep the total below 60 and reschedule on app open.
+    if(state.v7?.halfHour){
+      const slots=Math.max(0,Math.min(20,60-notifications.length));
+      const aligned=Math.ceil((now.getTime()+3*3600000)/1800000)*1800000-3*3600000;
+      for(let i=0;i<slots;i++){
+        const at=new Date(aligned+i*1800000);
+        if(at.getTime()<=now.getTime()+30000)continue;
+        const localIso=new Date(at.getTime()+3*3600000).toISOString().slice(0,10);
+        notifications.push({id:idFor(localIso,80+i),title:'اذكر الله',body:'سبحان الله وبحمده. تذكير اختياري من تطبيق تُب إلى الله.',schedule:{at,allowWhileIdle:true}});
+      }
+    }
     if(!notifications.length)throw Error('تعذّر إنشاء تنبيهات مستقبلية. تأكد من المدينة والمواعيد.');
     // Keep our ids deterministic. Cancel only identifiers created by this app and in our calendar range.
     const pending=await plugin.getPending();
