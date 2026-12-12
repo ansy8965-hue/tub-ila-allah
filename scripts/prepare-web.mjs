@@ -1,0 +1,1 @@
+import{mkdirSync,copyFileSync,rmSync}from'node:fs';const out='www';rmSync(out,{recursive:true,force:true});mkdirSync(out,{recursive:true});for(const file of ['index.html','v4.js','v4.css','manifest.webmanifest','icon.svg','sw.js'])copyFileSync(file,out+'/'+file);console.log('Native web assets ready.');
