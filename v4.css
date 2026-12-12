@@ -1,0 +1,27 @@
+/* تُب إلى الله V4 — premium visual refinement */
+:root{--ivory:#f8f9f4;--gold:#bca06a}
+body{background:radial-gradient(circle at 100% 0%,#eaf1e9 0,#f8f9f4 45%,#f7f8f3)}
+.topbar{backdrop-filter:blur(16px);background:#fffc;position:sticky;top:0;z-index:26}
+.sidebar{background:linear-gradient(155deg,#092820,#0c4034 60%,#0b2b24)}
+.sidebar .nav-item.active{box-shadow:inset 3px 0 #bba273}
+.hero{background:radial-gradient(circle at 10% 90%,#215b46,transparent 43%),linear-gradient(125deg,#082c25,#175442);outline:1px solid #ffffff1c;outline-offset:-11px;box-shadow:0 20px 40px #1d4b2b15;min-height:292px}
+.hero::after{content:'';position:absolute;inset:14px;border:1px solid #f5dc9c2f;border-radius:14px;pointer-events:none}
+.hero h1{line-height:1.58;letter-spacing:-1px}.hero-text{z-index:2}
+.panel{background:linear-gradient(155deg,#fff,#fdfefb);box-shadow:0 10px 25px #1450330e;border-color:#e1e9e0}
+.quick-hub{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:22px}
+.quick-action{border:1px solid #e1e8de;background:#fff;border-radius:14px;padding:16px 12px;min-height:82px;display:flex;align-items:center;gap:10px;text-align:right;color:#1d473b;box-shadow:0 8px 18px #184e3410}
+.quick-action:active{transform:scale(.985)}.quick-glyph{background:#edf3eb;color:#236149;border-radius:12px;width:40px;height:40px;flex-shrink:0;display:grid;place-items:center}.quick-glyph svg{width:19px;height:19px}
+.quick-action b,.quick-action small{display:block}.quick-action b{font-size:12px}.quick-action small{color:#84968b;font-size:10px;margin-top:5px}.quick-action .quick-arrow{color:#bba16b;margin-right:auto}
+.daily-message{margin:0 0 22px;border-radius:16px;background:linear-gradient(115deg,#f5f1e7,#f6faf3);border:1px solid #e9e5d6;padding:18px 23px;display:flex;gap:15px;align-items:center;justify-content:space-between}
+.daily-message h2{font-size:16px;margin:4px 0;color:#2b5747}.daily-message p{color:#708578;font-size:11px;margin:0;line-height:2}
+.reader-bar{max-width:770px;margin:4px auto 17px;display:flex;gap:12px;align-items:center;justify-content:space-between}
+.reader-status{font-size:11px;color:#859182}.reader-switch{border:1px solid #dde5da;background:#f5f8f2;padding:4px;border-radius:11px;display:flex;gap:4px}.reader-tab{padding:8px 13px;border:0;background:transparent;border-radius:7px;color:#6d8377;font-size:11px}.reader-tab.selected{background:#fff;color:#205440;box-shadow:0 3px 8px #12372218;font-weight:700}
+.mushaf-frame{position:relative;aspect-ratio:.715;max-width:690px;min-height:0!important;padding:7px;background:#fffdfa;border:1px solid #d3c8a4;box-shadow:0 25px 48px #183d2d1c,0 0 0 5px #efeee3}
+.mushaf-image{display:block;width:100%;height:100%;object-fit:contain;object-position:center;background:#fff}
+.mushaf-image[hidden]{display:none}.mushaf-frame .ayahs{height:100%;min-height:0;max-height:none;overflow-y:auto;padding:25px 18px}
+.mushaf-frame .ayahs[hidden]{display:none}
+.command-guard{border-top:1px solid #e4eae1;padding-top:18px;margin-top:18px}.command-guard label{display:block;font-weight:700;color:#2b5a49;font-size:12px;margin-bottom:8px}
+.command-composer{display:flex;gap:9px;flex-wrap:wrap}.command-composer input{min-width:170px;flex:1;border:1px solid #d6e3d7;padding:11px 13px;border-radius:10px;background:#fff}.guard-note{color:#839587!important;font-size:10px!important;margin-top:9px!important}
+@media(max-width:1020px){.quick-hub{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){.quick-hub{gap:9px}.quick-action{min-height:72px;padding:10px}.quick-action b{font-size:11px}.quick-action small{font-size:9px}.quick-glyph{width:36px;height:36px}.quick-arrow{display:none}.daily-message{padding:14px;align-items:flex-start}.daily-message h2{font-size:14px}.daily-message p{font-size:10px}.reader-bar{display:grid}.reader-switch{width:100%}.reader-tab{flex:1}.mushaf-frame{padding:5px;box-shadow:0 13px 28px #153e2e1c,0 0 0 4px #efeee3}.mushaf-frame .ayahs{padding:17px 10px}.hero-art{opacity:.38}}
+@media(max-width:390px){.daily-message{flex-direction:column}.quick-action small{display:none}}
