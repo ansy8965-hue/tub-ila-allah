@@ -1,27 +1,32 @@
-/* تُب إلى الله V4 — premium visual refinement */
-:root{--ivory:#f8f9f4;--gold:#bca06a}
-body{background:radial-gradient(circle at 100% 0%,#eaf1e9 0,#f8f9f4 45%,#f7f8f3)}
-.topbar{backdrop-filter:blur(16px);background:#fffc;position:sticky;top:0;z-index:26}
-.sidebar{background:linear-gradient(155deg,#092820,#0c4034 60%,#0b2b24)}
-.sidebar .nav-item.active{box-shadow:inset 3px 0 #bba273}
-.hero{background:radial-gradient(circle at 10% 90%,#215b46,transparent 43%),linear-gradient(125deg,#082c25,#175442);outline:1px solid #ffffff1c;outline-offset:-11px;box-shadow:0 20px 40px #1d4b2b15;min-height:292px}
-.hero::after{content:'';position:absolute;inset:14px;border:1px solid #f5dc9c2f;border-radius:14px;pointer-events:none}
-.hero h1{line-height:1.58;letter-spacing:-1px}.hero-text{z-index:2}
-.panel{background:linear-gradient(155deg,#fff,#fdfefb);box-shadow:0 10px 25px #1450330e;border-color:#e1e9e0}
-.quick-hub{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:22px}
-.quick-action{border:1px solid #e1e8de;background:#fff;border-radius:14px;padding:16px 12px;min-height:82px;display:flex;align-items:center;gap:10px;text-align:right;color:#1d473b;box-shadow:0 8px 18px #184e3410}
-.quick-action:active{transform:scale(.985)}.quick-glyph{background:#edf3eb;color:#236149;border-radius:12px;width:40px;height:40px;flex-shrink:0;display:grid;place-items:center}.quick-glyph svg{width:19px;height:19px}
-.quick-action b,.quick-action small{display:block}.quick-action b{font-size:12px}.quick-action small{color:#84968b;font-size:10px;margin-top:5px}.quick-action .quick-arrow{color:#bba16b;margin-right:auto}
-.daily-message{margin:0 0 22px;border-radius:16px;background:linear-gradient(115deg,#f5f1e7,#f6faf3);border:1px solid #e9e5d6;padding:18px 23px;display:flex;gap:15px;align-items:center;justify-content:space-between}
-.daily-message h2{font-size:16px;margin:4px 0;color:#2b5747}.daily-message p{color:#708578;font-size:11px;margin:0;line-height:2}
-.reader-bar{max-width:770px;margin:4px auto 17px;display:flex;gap:12px;align-items:center;justify-content:space-between}
-.reader-status{font-size:11px;color:#859182}.reader-switch{border:1px solid #dde5da;background:#f5f8f2;padding:4px;border-radius:11px;display:flex;gap:4px}.reader-tab{padding:8px 13px;border:0;background:transparent;border-radius:7px;color:#6d8377;font-size:11px}.reader-tab.selected{background:#fff;color:#205440;box-shadow:0 3px 8px #12372218;font-weight:700}
-.mushaf-frame{position:relative;aspect-ratio:.715;max-width:690px;min-height:0!important;padding:7px;background:#fffdfa;border:1px solid #d3c8a4;box-shadow:0 25px 48px #183d2d1c,0 0 0 5px #efeee3}
-.mushaf-image{display:block;width:100%;height:100%;object-fit:contain;object-position:center;background:#fff}
-.mushaf-image[hidden]{display:none}.mushaf-frame .ayahs{height:100%;min-height:0;max-height:none;overflow-y:auto;padding:25px 18px}
+/* V4 — Original quiet premium visual system, mobile-first improvements. */
+:root{--ivory:#f7f8f3;--green:#133d34;--gold:#b69b61}
+body{background:radial-gradient(circle at 100% 0%,#eaf1e9 0,#f7f8f3 42%,#f8f9f5 100%)}
+.topbar{backdrop-filter:blur(16px);background:rgba(255,255,255,.86);position:sticky;top:0;z-index:25}
+.main-column{min-width:0}
+.sidebar{background:linear-gradient(168deg,#092a25 0%,#0a342b 54%,#092721 100%)}
+.side-nav .nav-item.active{background:linear-gradient(100deg,#214c3d,#234a42);box-shadow:inset 3px 0 #bea16d}
+.hero{min-height:302px;background:radial-gradient(circle at 17% 100%,#205d49 0,transparent 42%),linear-gradient(126deg,#092a25,#145444);box-shadow:0 22px 42px #103e3012;outline:1px solid #ffffff18;outline-offset:-10px}
+.hero:after{content:'';pointer-events:none;position:absolute;inset:13px;border:1px solid #f3e3bb26;border-radius:14px}
+.hero h1{font-weight:700;letter-spacing:-1.3px;line-height:1.54}
+.hero-text{position:relative;z-index:2}
+.hero-art{opacity:.85;filter:drop-shadow(0 4px 20px #d7c28a12)}
+.panel{background:linear-gradient(144deg,#ffffff,#fffefb 75%);border:1px solid #e3e9e1;box-shadow:0 10px 26px #17463209,0 1px 2px #18433206}
+.primary-btn{background:#155541;border-color:#155541;box-shadow:0 5px 10px #14523a13}
+.quick-hub{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:20px}
+.quick-action{text-align:right;border:1px solid #e0e8de;background:#fff;border-radius:15px;padding:15px 13px;min-height:83px;display:flex;align-items:center;gap:11px;box-shadow:0 6px 18px #1a5b3510;color:#1d4034;transition:transform .2s ease,box-shadow .2s ease}
+.quick-action:hover{transform:translateY(-3px);box-shadow:0 10px 22px #1a5b3518}
+.quick-glyph{display:grid;place-items:center;flex-shrink:0;border-radius:12px;background:#edf4ea;color:#25664d;width:39px;height:39px}
+.quick-glyph svg{width:20px;height:20px}.quick-action>span:nth-child(2){flex:1;min-width:0}.quick-action b,.quick-action small{display:block}.quick-action b{font-size:12px}.quick-action small{font-size:10px;color:#899a8e;margin-top:4px}.quick-arrow{color:#b9a36c;font-weight:700;font-size:17px}
+.daily-message{margin:0 0 20px;background:linear-gradient(115deg,#f5f2e8,#f8fbf4);border:1px solid #e9e6d6;padding:17px 24px;border-radius:17px;display:flex;align-items:center;justify-content:space-between;gap:18px}
+.daily-message h2{font-size:16px;margin:3px 0 4px;color:#264f40}.daily-message p{margin:0;font-size:11px;line-height:2;color:#72887a}.daily-message button{white-space:nowrap}
+.reader-bar{display:flex;align-items:center;justify-content:space-between;gap:14px;max-width:770px;margin:7px auto 18px}.reader-status{font-size:11px;color:#8f927e}.reader-switch{display:flex;gap:4px;border-radius:11px;border:1px solid #dce5d9;padding:4px;background:#f5f7f1}.reader-tab{background:transparent;border:0;color:#708579;border-radius:8px;padding:8px 15px;font-size:11px;white-space:nowrap}.reader-tab.selected{color:#164d3d;background:#fff;box-shadow:0 3px 8px #1d553216;font-weight:700}
+.mushaf-frame{position:relative;max-width:720px;aspect-ratio:0.715;min-height:0!important;background:#fffdf4;border:1px solid #d7ccab;padding:10px;box-shadow:0 28px 55px #285e3021,0 0 0 6px #edece0}
+.mushaf-image{display:block;width:100%;height:100%;object-fit:contain;object-position:center;user-select:none;-webkit-user-drag:none;background:#fff;filter:contrast(1.07)}
+.mushaf-image[hidden]{display:none}
+.mushaf-frame .ayahs{height:100%;max-height:none;min-height:0;overflow-y:auto;border-radius:0;display:block}
 .mushaf-frame .ayahs[hidden]{display:none}
-.command-guard{border-top:1px solid #e4eae1;padding-top:18px;margin-top:18px}.command-guard label{display:block;font-weight:700;color:#2b5a49;font-size:12px;margin-bottom:8px}
-.command-composer{display:flex;gap:9px;flex-wrap:wrap}.command-composer input{min-width:170px;flex:1;border:1px solid #d6e3d7;padding:11px 13px;border-radius:10px;background:#fff}.guard-note{color:#839587!important;font-size:10px!important;margin-top:9px!important}
-@media(max-width:1020px){.quick-hub{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:700px){.quick-hub{gap:9px}.quick-action{min-height:72px;padding:10px}.quick-action b{font-size:11px}.quick-action small{font-size:9px}.quick-glyph{width:36px;height:36px}.quick-arrow{display:none}.daily-message{padding:14px;align-items:flex-start}.daily-message h2{font-size:14px}.daily-message p{font-size:10px}.reader-bar{display:grid}.reader-switch{width:100%}.reader-tab{flex:1}.mushaf-frame{padding:5px;box-shadow:0 13px 28px #153e2e1c,0 0 0 4px #efeee3}.mushaf-frame .ayahs{padding:17px 10px}.hero-art{opacity:.38}}
+.mushaf-hint{margin-top:22px}
+.command-guard{margin-top:18px;border-top:1px solid #e8ece5;padding-top:20px}.command-guard label{display:block;font-size:12px;font-weight:700;color:#234d3f;margin-bottom:9px}.command-composer{display:flex;gap:8px;flex-wrap:wrap}.command-composer input{flex:1;min-width:190px;border:1px solid #d9e4d8;border-radius:9px;background:white;padding:11px 13px;color:#1b4b3b}.guard-disclaimer{font-size:10px!important;color:#839486!important;line-height:2!important;margin:10px 0 0!important}
+@media(max-width:1000px){.quick-hub{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){.quick-hub{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.quick-action{min-height:74px;padding:12px 10px}.quick-glyph{width:35px;height:35px;border-radius:11px}.quick-action b{font-size:11px}.quick-action small{font-size:9px}.quick-arrow{font-size:13px}.daily-message{padding:15px;align-items:flex-start;gap:10px}.daily-message h2{font-size:14px}.daily-message p{font-size:10px}.daily-message button{font-size:10px}.mushaf-frame{width:100%;aspect-ratio:.715;padding:5px;border-radius:10px;box-shadow:0 13px 29px #234a2519,0 0 0 4px #eeecdc}.mushaf-frame .ayahs{padding:16px 10px;overflow-y:auto}.reader-bar{flex-direction:column;align-items:stretch}.reader-switch{width:100%}.reader-tab{flex:1}.hero{min-height:275px}.hero-art{opacity:.37}.topbar{position:sticky;top:0}}
 @media(max-width:390px){.daily-message{flex-direction:column}.quick-action small{display:none}}
